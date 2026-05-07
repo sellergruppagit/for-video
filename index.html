@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Открыть свой бизнес</title>
+		<style>
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				min-height: 100vh;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 32px;
+				background: #f2f2f7;
+				font-family:
+					-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue',
+					sans-serif;
+			}
+
+			h1 {
+				font-size: 28px;
+				font-weight: 700;
+				color: #1c1c1e;
+				letter-spacing: -0.5px;
+			}
+
+			.switches {
+				display: flex;
+				flex-direction: column;
+				gap: 0;
+				background: #fff;
+				border-radius: 20px;
+				overflow: hidden;
+				box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+				width: 420px;
+			}
+
+			.switch-row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 26px 28px;
+				cursor: pointer;
+				user-select: none;
+				position: relative;
+			}
+
+			.switch-row:not(:last-child)::after {
+				content: '';
+				position: absolute;
+				bottom: 0;
+				left: 28px;
+				right: 0;
+				height: 1px;
+				background: #f2f2f7;
+			}
+
+			.label-title {
+				font-size: 22px;
+				font-weight: 600;
+				color: #1c1c1e;
+			}
+
+			/* Apple-style toggle */
+			.toggle {
+				position: relative;
+				width: 62px;
+				height: 36px;
+				flex-shrink: 0;
+			}
+
+			.toggle input {
+				opacity: 0;
+				width: 0;
+				height: 0;
+				position: absolute;
+			}
+
+			.track {
+				position: absolute;
+				inset: 0;
+				border-radius: 19px;
+				background: #e5e5ea;
+				transition: background 0.3s ease;
+			}
+
+			.toggle input:checked ~ .track {
+				background: #34c759;
+			}
+
+			.thumb {
+				position: absolute;
+				top: 2px;
+				left: 2px;
+				width: 32px;
+				height: 32px;
+				border-radius: 50%;
+				background: #fff;
+				box-shadow:
+					0 2px 6px rgba(0, 0, 0, 0.22),
+					0 1px 2px rgba(0, 0, 0, 0.1);
+				transition: transform 0.3s ease;
+			}
+
+			.toggle input:checked ~ .track ~ .thumb {
+				transform: translateX(26px);
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Открыть свой бизнес</h1>
+
+		<div class="switches">
+			<label class="switch-row" id="row-0">
+				<span class="label-title">Богатая жизнь</span>
+				<div class="toggle">
+					<input type="checkbox" id="sw-0" />
+					<div class="track"></div>
+					<div class="thumb"></div>
+				</div>
+			</label>
+
+			<label class="switch-row" id="row-1">
+				<span class="label-title">Полно времени</span>
+				<div class="toggle">
+					<input type="checkbox" id="sw-1" />
+					<div class="track"></div>
+					<div class="thumb"></div>
+				</div>
+			</label>
+
+			<label class="switch-row" id="row-2">
+				<span class="label-title">Полно энергии</span>
+				<div class="toggle">
+					<input type="checkbox" id="sw-2" />
+					<div class="track"></div>
+					<div class="thumb"></div>
+				</div>
+			</label>
+		</div>
+
+		<script>
+			const inputs = [0, 1, 2].map(i => document.getElementById(`sw-${i}`))
+			const rows = [0, 1, 2].map(i => document.getElementById(`row-${i}`))
+
+			rows.forEach((row, idx) => {
+				row.addEventListener('click', e => {
+					e.preventDefault()
+
+					const willBeOn = !inputs[idx].checked
+
+					if (willBeOn) {
+						const others = [0, 1, 2].filter(i => i !== idx)
+						if (others.every(i => inputs[i].checked)) {
+							others.forEach(i => {
+								inputs[i].checked = false
+							})
+						}
+						inputs[idx].checked = true
+					} else {
+						inputs[idx].checked = false
+					}
+				})
+			})
+		</script>
+	</body>
+</html>
