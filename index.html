@@ -4,6 +4,8 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Открыть свой бизнес</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet" />
 		<style>
 			*,
 			*::before,
@@ -21,15 +23,14 @@
 				justify-content: center;
 				gap: 32px;
 				background: #f2f2f7;
-				font-family:
-					-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue',
-					sans-serif;
+				font-family: 'Onest', sans-serif;
+				color: #1a1a1a;
 			}
 
 			h1 {
-				font-size: 28px;
+				font-size: 32px;
 				font-weight: 700;
-				color: #1c1c1e;
+				color: #1a1a1a;
 				letter-spacing: -0.5px;
 			}
 
@@ -65,9 +66,9 @@
 			}
 
 			.label-title {
-				font-size: 22px;
+				font-size: 26px;
 				font-weight: 600;
-				color: #1c1c1e;
+				color: #1a1a1a;
 			}
 
 			/* Apple-style toggle */
@@ -117,11 +118,9 @@
 		</style>
 	</head>
 	<body>
-		<h1>Открыть свой бизнес</h1>
-
 		<div class="switches">
 			<label class="switch-row" id="row-0">
-				<span class="label-title">Богатая жизнь</span>
+				<span class="label-title">Предприниматель</span>
 				<div class="toggle">
 					<input type="checkbox" id="sw-0" />
 					<div class="track"></div>
@@ -130,7 +129,7 @@
 			</label>
 
 			<label class="switch-row" id="row-1">
-				<span class="label-title">Полно времени</span>
+				<span class="label-title">Много времени</span>
 				<div class="toggle">
 					<input type="checkbox" id="sw-1" />
 					<div class="track"></div>
@@ -139,7 +138,7 @@
 			</label>
 
 			<label class="switch-row" id="row-2">
-				<span class="label-title">Полно энергии</span>
+				<span class="label-title">Ментально здоров</span>
 				<div class="toggle">
 					<input type="checkbox" id="sw-2" />
 					<div class="track"></div>
@@ -159,11 +158,13 @@
 					const willBeOn = !inputs[idx].checked
 
 					if (willBeOn) {
-						const others = [0, 1, 2].filter(i => i !== idx)
-						if (others.every(i => inputs[i].checked)) {
-							others.forEach(i => {
-								inputs[i].checked = false
-							})
+						if (idx === 0) {
+							// первый несовместим ни с чем
+							inputs[1].checked = false
+							inputs[2].checked = false
+						} else {
+							// второй и третий несовместимы с первым
+							inputs[0].checked = false
 						}
 						inputs[idx].checked = true
 					} else {
